@@ -37,13 +37,9 @@ this back. These are the hazards it exists to remove — all observed, none hypo
 
 ## Claude Code's own `grep`
 
-`type grep` resolves to a function in Claude Code's shell snapshot. It is **the harness's own
-wrapper**, not Ky's — it dispatches to `$CLAUDE_CODE_EXECPATH` with `ARGV0=ugrep` — so it is no
-evidence about whether his helper loaded.
-
-**It has a hazard of its own:** it runs ugrep with `--ignore-files`, which honours `.gitignore`, so a
-recursive search from a repo root silently skips gitignored directories — measured as 0 hits against
-`command grep`'s 4. Details and the control in `evidence-and-claims.md`.
+`type grep` resolves to a function in Claude Code's shell snapshot: **the harness's own wrapper**
+(ugrep via `$CLAUDE_CODE_EXECPATH`), not Ky's, so it is no evidence about whether his helper loaded.
+It skips gitignored files; the hazard and its control are in `evidence-and-claims.md`.
 
 ## The Bash tool runs zsh, not bash
 
