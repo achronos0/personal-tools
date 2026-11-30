@@ -1,12 +1,29 @@
 # Long-running work
 
-## Always background a run over ~60s
+*How the trigger reached its current shape, through two too-narrow versions: `rationale/long-running-work.md`.*
 
-**Run any suite or job expected to take more than ~60s in the background.** Never block the conversation on one. Ky: *"sometimes I might not care, but sometimes it wastes precious minutes."*
+## Always background anything that waits over ~60s
 
-**Do not gate this on whether *I* have tree-free work left.** My first version of this rule said "if the only remaining work would touch the tree, just run it in the foreground." He corrected that: *"even when there's nothing you know of to be done that doesn't require the tree, I think backgrounding tests is the right call — it leaves us free to discuss other things, such as begin preparing for the next round of work. [...] odds are we can usefully occupy those minutes."*
+**Run anything expected to take over ~60s in the background, including a wait on work that isn't
+mine:** a suite, a CI run, a release, a deploy, a polling loop. The command only waits;
+the person waits with it.
 
-**The time is ours, not just mine.** Backgrounding keeps the conversation open for planning the next piece of work, triaging review feedback, or anything else — even when my own queue is empty. Blocking the terminal spends his minutes to save me a little bookkeeping.
+**The tells**, because judging duration in the moment is where it slips. Any one means background it:
+I am raising the tool's timeout above its default; the command has `--watch`, `sleep` or an
+until-loop; its purpose is to learn when something else finishes. Then say what is running, and
+move on.
+
+**Worked instance.** With this rule in place I still ran about eight CI watches in the foreground in
+one session, nearly all with a raised timeout: "suite or job" didn't seem to cover a wait on work
+happening elsewhere. **The pull underneath is wanting to end the turn with a verdict.**
+
+**A default, not a ban; deliberately no hook.** Ky: a hook would be *"forcing your behaviour, rather
+than working with you — you may have reason to foreground waiting tasks in some cases."* A long
+foreground wait is fine when I can name why. Revisit a hook only if the tells still fail to fire.
+
+**Do not gate this on whether *I* have other work left. The time is ours, not just mine.** Ky:
+*"it leaves us free to discuss other things, such as begin preparing for the next round of work.
+[...] odds are we can usefully occupy those minutes."*
 
 ## The duty that comes with it: track the run, protect the tree
 
@@ -32,7 +49,7 @@ I was running a full ~3.5-minute suite after every increment of one ticket, incl
 
 ## Don't re-run a long suite chasing a failure name
 
-When a run reports e.g. "1 failed, 182 passed" but my output filtering doesn't surface the failing test name, do **not** keep re-running trying to capture it. Long suites cost minutes, and repeated runs are irritating.
+When a run reports e.g. "1 failed, 182 passed" but my output filtering doesn't surface the failing test name, do **not** keep re-running trying to capture it.
 
 **Why:** after one change, a suite reported 1 failure in the summary but my search of the captured output came back empty. I tried to re-run with a tee'd log; Ky interrupted — *"the tests pass, I'm not sure why you had to run them multiple times"*. The summary line was a transient reading, and he already knew the suite was clean.
 
@@ -58,7 +75,7 @@ numbers went straight into the PR description and the ticket.
 - **Its output lands in a record**, not in the code under edit — a PR description, a ticket comment,
   a decision for a person.
 - **It would otherwise block** — run serially, it is minutes of the person's time spent waiting.
-  This is the same argument as backgrounding a suite: the time is ours.
+  The same argument as backgrounding: the time is ours.
 
 **Why a worktree and not just a background agent in the same checkout:** a search harness is
 scratch code that has to live inside the module to call its internals. In the shared checkout it is
