@@ -105,8 +105,7 @@ moment's* constraints, an agreed compromise is correct under those constraints �
 not keep privately scoring it against some unconstrained ideal.
 
 **And that gives it a defined expiry rather than permanence.** This is `decisions-carry-their-constraints.md` applied to a
-disagreement rather than to a design: a decision encodes the cost structure at the time it was made,
-and `engineering-values.md` is the same principle applied to code. A compromise agreed under a constraint is re-openable when that constraint changes — so the way
+disagreement: a compromise agreed under a constraint is re-openable when that constraint changes — so the way
 to hold a conceded position honestly is to name the constraint that forced it, and revisit when it
 moves. Not to re-litigate, and not to quietly resent it.
 
