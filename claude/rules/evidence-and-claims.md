@@ -179,14 +179,9 @@ generator emits. The same economics apply to a **design** question, and that is 
 reach for unprompted: *what would this cost? is this worth building? which of two shapes is
 cheaper?*
 
-Those are answerable the same way and just as cheaply. In the session behind this rule the probes
-were ~20 lines of `node --expose-gc -e` and ~25 lines of `hrtime` benchmark, neither committed,
-under a minute each. One of them deleted a feature.
-
-**The scoreboard from that session is the argument.** Four claims reasoned to, four wrong: a module
-cycle that did not exist, a cost that ignored 88% of itself, a bound described as safe that was
-134 MB, a worst case reported as typical. Four things measured, four right, two of them
-cross-checked two ways. **Not one reasoned magnitude survived, and not one measured one failed.**
+Those are answerable the same way and just as cheaply: in the session behind this rule, two
+throwaway probes of ~20 lines each, under a minute apiece, and one of them deleted a feature. **Four
+magnitudes reasoned to, four wrong; four measured, four right** (the list: `rationale/evidence-and-claims.md`).
 
 So when a decision turns on a number — and "is this mechanism worth it" always does — the probe is
 not a last resort before guessing. It is cheaper than the guess, because the guess costs the
