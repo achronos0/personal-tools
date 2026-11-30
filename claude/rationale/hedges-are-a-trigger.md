@@ -2,7 +2,7 @@
 
 *Not loaded at session start. This file holds the evidence trail behind the classifier section of
 `hedges-are-a-trigger.md`; the rule itself holds the conclusion, the instance that teaches it, the
-evidentiary bar and the revisit condition. Read this before revising that section.*
+bar (three for three) and the revisit condition. Read this before revising that section.*
 
 ## How "authorization, not chance" was reached
 
@@ -42,3 +42,12 @@ conclusion with its strength ("three of three, two kinds of guard"), the warehou
 evidentiary-bar principle, the revisit condition and the operative reading; the narrative above is
 what moved. If the reading is ever reopened (a denial that persists after authorization, or an allow
 with none in the transcript), this is the record to re-examine.
+
+## Why three for three is the bar
+
+**Match the evidentiary bar to what is knowable.** This is closed behaviour with no spec and no way
+to run the discriminating test: a retry with *no* new authorization is the unprompted retry the rule
+forbids, and authorizing it as a probe destroys the thing being measured. Holding a question open
+forever because it cannot reach certainty is its own failure: it means never acting on the best
+available reading. So three consistent observations across more than one instance of the behaviour
+is where hedging stops.

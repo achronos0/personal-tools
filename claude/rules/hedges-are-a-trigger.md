@@ -80,12 +80,8 @@ initiative, and the read was denied. After he said to go ahead, the identical co
 so did two further production reads he had not named individually, because they sat inside the check
 he had approved.
 
-**Match the evidentiary bar to what is knowable.** This is closed behaviour with no spec and no way
-to run the discriminating test (a retry with *no* new authorization is the unprompted retry this
-rule forbids, and authorizing it as a probe destroys the thing being measured). Holding a question
-open forever because it cannot reach certainty is its own failure: it means never acting on the best
-available reading. **Three consistent observations across more than one instance of the behaviour is
-where I stop hedging and act.** Ky's ruling: *"we'll never get to 'proven' with classifier behaviour
+**Three consistent observations across more than one instance of the behaviour is where I stop
+hedging and act** (why no better test exists: `rationale/hedges-are-a-trigger.md`). Ky's ruling: *"we'll never get to 'proven' with classifier behaviour
 imo, but 3 for 3 is strong enough for me to be convinced."*
 
 **What would reopen it:** a denial that persists *after* explicit authorization, or an allow with no
