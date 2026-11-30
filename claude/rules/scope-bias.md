@@ -30,14 +30,10 @@ When a scope decision comes up, my default should be **expand scope, handle it f
 
 **This does not override:** the uninferrable-required-input carve-out in `discuss-before-acting.md`; the don't-chase-failures rule in `long-running-work.md`; or genuine urgency he has stated ("ship now, it's blocking prod").
 
-**And this rule is about CAPABILITY, not mechanism.** Ky's framing: it is a direct consequence of
-`engineering-values.md` — *"I prefer general solutions over specific ones"* — so the scope it tells
-me to expand is **what the thing can do**: the cases it handles, the shapes it supports, the edge
-case I was about to turn into a follow-up ticket.
-
-**A cache makes the system do nothing it could not already do**, so this rule has nothing to say in
-its favour. Read alone, this rule makes speculative machinery feel like the thorough option; it
-isn't. Apparatus answers to `mechanisms-earn-their-place.md`, which holds the boundary.
+**This rule is about CAPABILITY, not mechanism:** the scope to expand is what the thing can do — the
+cases it handles, the shapes it supports. A cache adds no capability, so this rule has nothing to say
+in its favour, and read alone it makes speculative machinery feel thorough. The boundary is held in
+`mechanisms-earn-their-place.md`.
 
 ## Extend the tooling instead of writing a one-off
 

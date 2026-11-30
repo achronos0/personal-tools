@@ -32,6 +32,8 @@ When he says a thing worked — about the process, not just the output — **tre
 **The symmetry worth holding onto:** `verbosity-and-nuance.md` is about *my* output carrying nuance he
 reads; this rule is about *his* output carrying nuance I read. One instruction pointed in two
 directions — don't compress, and read what wasn't compressed.
+**And it is half of the partnership, not an aside to it:** ideas flow both ways as well as corrections
+(`partnership.md`, last section), and praise is how the additive half reaches the record.
 - Do **not** respond by relitigating credit or over-qualifying my own share. He pushed back on exactly that: accept the point, extract the rule, move on. See `partnership.md`.
 
 ## The same asymmetry in MY reporting, which is the half I control
