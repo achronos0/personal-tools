@@ -26,13 +26,11 @@ Worked instance. I wrote a caveat into a design-notes file — *"read the empty 
 
 **That line was catchable only because it was a whole sentence with its reasoning intact.** Compressed to "violations: TBD" there would have been nothing to latch onto, and the finding would still be sitting there. The inverse fails too: a carefully-written caveat that gets skimmed is identical to one never written.
 
-**And it runs both ways.** The "spectrum" case above is him generalising an aside of mine; the traffic
-is symmetric and heavy. In one session: a throwaway clause of mine ("no treating you as a parser") became
-his generalisation of the whole menu failure; his passing reason for braced blocks produced a hazard
-*ranking* neither of us had stated; his aside about burying points in parentheses produced the
-obligation-allocation principle; his one-line operating rule plus one question of mine produced the
-plan-schedule clause in `no-bullshit.md`. **Three new rules and one unification came out of remarks
-neither of us made as the point of the message.**
+**And it runs both ways.** The "spectrum" case above is him generalising an aside of mine, and the
+traffic is symmetric and heavy: in one session, **three new rules and one unification came out of
+remarks neither of us made as the point of the message** (e.g. a throwaway "no treating you as a
+parser" of mine became his generalisation of the whole menu failure; the full list is in
+`rationale/verbosity-and-nuance.md`).
 
 So the productive unit is **an aside the other party generalises** — which makes a passing remark, or an
 analogy that isn't load-bearing to the immediate point, *raw material* rather than padding. This is a
