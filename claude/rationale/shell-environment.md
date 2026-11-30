@@ -1,9 +1,9 @@
 # Rationale: Ky's shell environment
 
 *Not loaded at session start. This file records how `shell-environment.md` reached its current shape.
-The two facts from here that matter day to day — the shortcut table is only as current as the helper
-script, and `GIT_EDITOR=true` should be re-checked after a harness upgrade — now sit in the rule next
-to what they qualify. Read this before revising the rule.*
+`GIT_EDITOR=true` should be re-checked after a harness upgrade, which the rule says next to the fact.
+The git-shortcut table moved here from the rule on 2026-11-30 (see the end of this file): in two
+machines' use it had never once come up. Read this before revising the rule.*
 
 ## How this file got here
 
@@ -30,3 +30,33 @@ we have read, so re-check after a major harness upgrade.
    wrong place for the remedy: it has to be remembered on every machine. The helper now guards itself,
    and the discriminator became a one-line check. Same root-cause move as `engineering-values.md`:
    once you know why two machines differ, remove the reason rather than document it.
+
+## Reference: what his git shortcuts do
+
+Moved out of the always-on rule on 2026-11-30: these run in **his** terminal, not mine, and had never
+come up on either machine (Ky: he barely uses them now). Read from `bin/macos_shell_helper.sh`, so
+exactly as current as that script; re-read the script if he names one that isn't here.
+
+| He says | It runs |
+| --- | --- |
+| `gc '<msg>'` | `git pull && git commit -m '<msg>' && git push` |
+| `gca '<msg>'` | `git pull && git add --all && git commit && git push` |
+| `gcr` / `gcra` | `git commit --amend --no-edit && git push --force-with-lease --force-if-includes` (`gcra` adds `--all` first) |
+| `gp` | `git pull && git push && git fetch --all --prune` |
+| `gpf` | `git push --force-with-lease --force-if-includes` |
+| `gg <branch>` | switch to branch, **creating local + remote** if absent |
+| `ggp <branch>` | switch, pull, push, fetch |
+| `gx [branch]` | **delete branch local AND remote** (refuses `main`) |
+| `gi` | `git fetch` + `git show` summary + `git status --short` |
+| `gs` / `gd` / `gl` | status (all untracked) / `diff -w` / log |
+| `ga [files]` | `git add` those files, or `--all` if none given |
+| `ghpr <base>` | `gh pr create --fill --base=<base>` |
+| `lg` / `mg` | run `gi` / an arbitrary command across every git repo found recursively |
+
+Two consequences:
+
+- **"I committed it" from him usually means it is already pushed.** `gc` and `gca` push, and both
+  `pull` first. Don't offer to push afterwards, and don't assume the remote is behind.
+- **His amend shortcuts force-push by default**, with `--force-with-lease --force-if-includes`. If a
+  branch is under review, the merge-vs-rebase reasoning in `git-discipline.md` applies to his
+  shortcut too — worth saying so before he reaches for `gcr`.

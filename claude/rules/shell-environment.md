@@ -27,8 +27,8 @@ this back. These are the hazards it exists to remove — all observed, none hypo
 - **`cp` and `mv` are `cp -iv` / `mv -iv`** and **block on an interactive prompt** when overwriting.
   A test check once hung five minutes on one and left a file half-edited. Using `/bin/cp`, `/bin/mv`
   and `/bin/rm` for overwrites costs nothing, so keep doing it regardless.
-- **The one-letter git helpers below exist and are callable**, several of which push or delete without
-  further confirmation.
+- **His one-letter git helpers exist and are callable** (see below), several of which push or delete
+  without further confirmation.
 - **`cd` prints a directory listing** and, where `.git` is a directory, `gi nofetch` (last commit and
   `git status` — no fetch). Anything captured with `$(cd dir && cmd)` carries that listing with it;
   it once put directory listings into two PR descriptions, built from `$(cd repo && gh pr create …)`.
@@ -57,37 +57,11 @@ written as if for bash:
 - **`path` is tied to `PATH`.** A function with `local path=…`
   replaces the command search path for its body, and everything in it fails with "command not found".
 
-## What his git shortcuts actually do
+## His git shortcuts
 
-These run in **his** terminal, not mine — the table is for reading what he tells me. It was read
-from `bin/macos_shell_helper.sh` in this repo, so it is exactly as current as that script; re-read the
-script rather than trusting the table if he mentions a shortcut that isn't here. Several of his
-one- to four-letter helpers are **write operations that reach the remote**. When he says "I ran
-`gca`", he has already pushed.
-
-| He says | It runs |
-| --- | --- |
-| `gc '<msg>'` | `git pull && git commit -m '<msg>' && git push` |
-| `gca '<msg>'` | `git pull && git add --all && git commit && git push` |
-| `gcr` / `gcra` | `git commit --amend --no-edit && git push --force-with-lease --force-if-includes` (`gcra` adds `--all` first) |
-| `gp` | `git pull && git push && git fetch --all --prune` |
-| `gpf` | `git push --force-with-lease --force-if-includes` |
-| `gg <branch>` | switch to branch, **creating local + remote** if absent |
-| `ggp <branch>` | switch, pull, push, fetch |
-| `gx [branch]` | **delete branch local AND remote** (refuses `main`) |
-| `gi` | `git fetch` + `git show` summary + `git status --short` |
-| `gs` / `gd` / `gl` | status (all untracked) / `diff -w` / log |
-| `ga [files]` | `git add` those files, or `--all` if none given |
-| `ghpr <base>` | `gh pr create --fill --base=<base>` |
-| `lg` / `mg` | run `gi` / an arbitrary command across every git repo found recursively |
-
-Two consequences:
-
-- **"I committed it" from him usually means it is already pushed.** `gc` and `gca` push, and both
-  `pull` first. Don't offer to push afterwards, and don't assume the remote is behind.
-- **His amend shortcuts force-push by default**, with `--force-with-lease --force-if-includes`. If a
-  branch is under review, the merge-vs-rebase reasoning in `git-discipline.md` applies to his
-  shortcut too — worth saying so before he reaches for `gcr`.
+His terminal has one- to four-letter git helpers, several of which push or force-push (`gc`, `gca`
+pull, commit and push; `gcr` amends and force-pushes). They have never come up between us, so the
+table lives in `rationale/shell-environment.md`; read it, or the helper script, if he names one.
 
 ## Other environment facts
 
