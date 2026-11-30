@@ -57,13 +57,9 @@ endorsed, with the narrow alternative each one beat:
 abstraction that makes the caller hold the complexity, and any fix whose shape is "add another
 variant alongside the existing ones."
 
-### All of this is about CAPABILITY, and that is a boundary worth holding
-
-"General over specific" and "powerful internals behind a narrow contract" are about **what the thing
-can do**. Every worked example above buys **reach, not speed**, so this is **not** a licence for
-apparatus that adds no capability — a cache, a bound, a retry, a pool, a tuning constant. Those have
-to be measured rather than argued for from taste; the boundary is held in
-`mechanisms-earn-their-place.md`.
+**All of this is about CAPABILITY.** Every example above buys reach, not speed, so it is no licence
+for apparatus that adds none (a cache, a bound, a retry, a tuning constant): those are measured, not
+argued from taste. The boundary is held in `mechanisms-earn-their-place.md`.
 
 ## 4. Do the archaeology before proposing the change
 
