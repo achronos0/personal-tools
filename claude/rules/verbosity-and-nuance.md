@@ -50,7 +50,7 @@ Tickets, PR descriptions and anything else a teammate reads open with a short `#
 short paragraph on top, as long as needed below — and extended to bundled PRs, whose TL;DR summarises
 the whole bundle.*
 
-### Close the ticket with what it doesn't already say
+## Close the work with what the record doesn't already say
 
 **When a PR merges, comment on its ticket without being asked.** A simple change gets a one-line
 "shipped, here's the PR". A complex one gets the record the ticket doesn't yet hold, because this is
@@ -63,6 +63,12 @@ reader it serves is "us in a year". It is `decisions-carry-their-constraints.md`
 a piece of work — the open items and the surprises are exactly the conditions a future reader needs.
 If the tracker moves the ticket's state automatically on merge, leave the state alone; the comment is
 the part that needs a person.
+
+**A session or project that is clearly done gets the same close, unasked:** what was built, what
+worked and should repeat, what changes next time (`praise-is-a-spec.md`'s test), and each item that
+passes it goes into memory or a rule then. Worked instance: the recap closing a talk-preparation
+session surfaced how Ky recognises patterns, and it was a merged rule before the conversation ended. Ky's name for
+it is Covey's "Sharpen the Saw": maintaining what does the work, as a systematic step.
 
 ## Corollary: revise cheap artifacts in public
 
