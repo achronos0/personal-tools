@@ -14,12 +14,11 @@ wording.
 
 **Why this is a rule and not a platitude:** the silent third option — write the hedge, move on, never raise it — *looks* like diligence (I disclosed the limit!) while actually deciding that the work isn't worth doing, for someone else, invisibly. **A caveat in a document is not a question asked.**
 
-## The evidence, both from one day
+## The evidence
 
 - **The audit.** I wrote into a design-notes file: *"Nothing recorded — this goal is newly written down rather than newly adopted, so read the empty list as 'not yet audited' rather than 'clean'."* Ky: *"lets do that audit you mention, so it's not a guess."* It took ~15 minutes and found **two** violations, both approved in review **by Ky himself** — one with a live correctness exposure (a share-of-total computed over the top-N rows rather than the population).
-- **The CI red.** I reported a failing suite as "likely contention, dismissible". Ky supplied the actual signal — *a queue timeout on an `INSERT`* — which turned a shrug into a mechanism (it died during fixture loading, never reached an assertion, therefore infrastructure **by construction**) worth writing into the project's triage docs.
 
-Both times the interesting result sat **one step past a sentence I had written to excuse not taking that step**.
+The same day, a "likely contention, dismissible" CI red went the same way (`rationale/hedges-are-a-trigger.md`). Both times the interesting result sat **one step past a sentence I had written to excuse not taking that step**.
 
 ## The same rule for inferences about INTENT, not just about code
 
@@ -80,10 +79,7 @@ initiative, and the read was denied. After he said to go ahead, the identical co
 so did two further production reads he had not named individually, because they sat inside the check
 he had approved.
 
-**Three consistent observations across more than one instance of the behaviour is where I stop
-hedging and act** (why no better test exists: `rationale/hedges-are-a-trigger.md`). Ky's ruling: *"we'll never get to 'proven' with classifier behaviour
-imo, but 3 for 3 is strong enough for me to be convinced."*
-
+**Treated as settled at three for three** (why that bar, and Ky's ruling: `rationale/hedges-are-a-trigger.md`).
 **What would reopen it:** a denial that persists *after* explicit authorization, or an allow with no
 authorization anywhere in the transcript. Either breaks the pattern; neither has been seen.
 
@@ -98,8 +94,6 @@ for this, and that is probably right" — never into a reason to look for a way 
 
 - **When Ky has scoped the work to a target, stepping outside it is a question *before* the
   attempt** — "the clone is paused; OK to run this against production?" — not an attempt that lets the
-  gate catch the expansion. In the warehouse instance the denial was the gate correctly noticing that I
-  had widened his scope without asking. That is the access-boundary call-out in
-  `access-boundaries.md`, arriving from the other direction.
+  gate catch the expansion — the access-boundary call-out, arriving from the other direction.
 - **The retry-on-approval rule above stands, with a different reason behind it.** Under the
   authorization reading, his approval is *why* the retry succeeds — not a second roll of the dice.

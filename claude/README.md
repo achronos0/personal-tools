@@ -211,6 +211,15 @@ code, so re-read it after a harness upgrade rather than trusting this paragraph)
 - A single file over the per-file limit (the same 5% figure, floor 40,000) is warned about on its
   own and left out of the total.
 
+**Re-read attempted 2026-12-11 against v2.1.345, and it failed — so the figures above are unconfirmed
+for current versions, not re-confirmed.** The install is now a native binary. Its readable text
+(`strings`) contains the interface messages (`CLAUDE.md` matched 101 times, and the memory-index size
+message is there), but not the formula's code: every `120000` in it is a certificate date, a timeout
+or an OAuth pattern, and no 5% factor sits near any of them. The code appears to be stored compressed
+or compiled. **What would settle it:** decoding the binary's embedded code, or reading a release's
+JavaScript bundle if one is published; or empirically, watching whether the startup warning fires at
+the predicted total. Until then `ALWAYS_ON_BUDGET` stays at 130,000.
+
 `check-rules.py` warns when always-on rules exceed `ALWAYS_ON_BUDGET` (130,000: the 150k limit minus
 the largest launch-time project instruction file, 20k on the machine that set it; the other
 machine's largest is 17.4k). The constant's comment says when to revisit it.

@@ -22,16 +22,14 @@ behaviour until it is restarted.
 ## If the guard is ever bypassed
 
 An older copy of the helper, a shell that does have a TTY, or a guard removed by mistake brings all of
-this back. These are the hazards it exists to remove — all observed, none hypothetical:
+this back. These are the hazards it exists to remove — all observed (the incidents are in the
+rationale):
 
 - **`cp` and `mv` are `cp -iv` / `mv -iv`** and **block on an interactive prompt** when overwriting.
-  A test check once hung five minutes on one and left a file half-edited. Using `/bin/cp`, `/bin/mv`
-  and `/bin/rm` for overwrites costs nothing, so keep doing it regardless.
+  Using `/bin/cp`, `/bin/mv` and `/bin/rm` for overwrites costs nothing, so keep doing it regardless.
 - **His one-letter git helpers exist and are callable** (see below), several of which push or delete
   without further confirmation.
-- **`cd` prints a directory listing** and, where `.git` is a directory, `gi nofetch` (last commit and
-  `git status` — no fetch). Anything captured with `$(cd dir && cmd)` carries that listing with it;
-  it once put directory listings into two PR descriptions, built from `$(cd repo && gh pr create …)`.
+- **`cd` prints a directory listing** (and `git status` in a repo), so `$(cd dir && cmd)` captures it.
   **Never `cd` inside a command substitution** — use `git -C <dir>`, `gh -R <owner/repo>`, or a tool's
   own path flag. That's good practice even with the guard in place.
 
