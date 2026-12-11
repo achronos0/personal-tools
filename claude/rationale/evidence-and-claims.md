@@ -16,6 +16,23 @@ committed, under a minute each. One of them deleted a feature (the cache told in
 Four things measured, four right, two of them cross-checked two ways. Not one reasoned magnitude
 survived, and not one measured one failed.
 
+## The rule failing to fire on a character budget (2026-12-11)
+
+Two estimates in one session, both of what a rules change would do to the always-on budget, both
+made before reading the passages involved, both high:
+
+- moving the session-close habit into its own rule: estimated at a few hundred characters net; it
+  cost ~2,050;
+- a set of moves for a consolidation pass: estimated to free ~1,900; it freed ~1,050, because half
+  the passages turned out, once read, to be worked examples that must stay.
+
+**Each was a decision turning on a number, which is the rule's trigger, and `wc -c` on the passages
+would have taken seconds.** The likely reason it didn't fire: every example in the rule is about
+the cost of machinery (memory, latency, a bound), so a character count didn't register as a
+magnitude to measure. No rule text was changed for this. **Revisit if it happens a third time:**
+then the trigger's wording needs to name sizes and counts of our own artifacts, not only runtime
+costs.
+
 ## The ticket that exists only because a grep matched
 
 Moved from the rule's "A vacuous read is worse than a vacuous test" in the 2026-12-11 consolidation.
