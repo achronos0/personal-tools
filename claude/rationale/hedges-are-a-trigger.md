@@ -54,3 +54,10 @@ is where hedging stops.
 
 Ky's ruling, moved here from the rule in the 2026-12-11 consolidation: *"we'll never get to 'proven'
 with classifier behaviour imo, but 3 for 3 is strong enough for me to be convinced."*
+
+## The second hedge from the same day: the CI red
+
+Moved from the rule's evidence list in the 2026-12-11 consolidation (the audit stays there as the
+main example):
+
+- **The CI red.** I reported a failing suite as "likely contention, dismissible". Ky supplied the actual signal — *a queue timeout on an `INSERT`* — which turned a shrug into a mechanism (it died during fixture loading, never reached an assertion, therefore infrastructure **by construction**) worth writing into the project's triage docs.

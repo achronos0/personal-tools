@@ -27,6 +27,27 @@ machine, in different work, from **before this rule existed**, and fit it withou
 is the corroboration: the rule was written from one cache on one machine, and two independent
 episodes elsewhere already had its shape.
 
+The full tellings, moved from the rule in the 2026-12-11 consolidation (the rule keeps one sentence
+each):
+
+- **Retention nobody read.** Every request wrote a ~40-field diagnostic blob to a table — unbounded,
+  because the upsert key included an edit timestamp, so every edit spawned a new generation and
+  nothing swept them — mirrored into a second datastore, with a ~1,600-line viewer on top. Asked what
+  it bought, the answer was a reader count: **no production code read it.** Its one use was
+  diagnosing a single result, and an on-demand debugger that recomputes from the same builders gives
+  that — with today's answer instead of a snapshot of whatever the code did when the row was written.
+  Table, mirror, sync handlers and viewer were deleted; the capability survived and got better.
+  **"We might want to look at it later" is the assumed benefit of retention, and a reader count is
+  the cheap measurement.**
+- **The thorough fix that wasn't needed.** A stale cached render surfaced after an upstream renderer
+  changed its output size. I proposed the systemic fix: put a renderer version in the cache key. The
+  cheap proxies for a version — clear on every deploy, key on the upstream commit — fell to one number
+  from the upstream team: only ~30% of their merges change output, so either would discard mostly-valid
+  renders under load. Then Ky dropped versioning altogether: the upstream team clears the cache when
+  their change alters renders, through an admin button. This is the scope-bias pull the rule describes:
+  version-keying *felt* like the thorough option, and it added no capability that a rare manual
+  clear doesn't provide.
+
 ## The capability/mechanism boundary used to be stated four times
 
 Until 2026-11-11 the boundary appeared in `engineering-values.md` (its own subsection, with the three

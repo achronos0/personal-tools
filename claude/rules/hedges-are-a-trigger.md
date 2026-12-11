@@ -14,12 +14,11 @@ wording.
 
 **Why this is a rule and not a platitude:** the silent third option — write the hedge, move on, never raise it — *looks* like diligence (I disclosed the limit!) while actually deciding that the work isn't worth doing, for someone else, invisibly. **A caveat in a document is not a question asked.**
 
-## The evidence, both from one day
+## The evidence
 
 - **The audit.** I wrote into a design-notes file: *"Nothing recorded — this goal is newly written down rather than newly adopted, so read the empty list as 'not yet audited' rather than 'clean'."* Ky: *"lets do that audit you mention, so it's not a guess."* It took ~15 minutes and found **two** violations, both approved in review **by Ky himself** — one with a live correctness exposure (a share-of-total computed over the top-N rows rather than the population).
-- **The CI red.** I reported a failing suite as "likely contention, dismissible". Ky supplied the actual signal — *a queue timeout on an `INSERT`* — which turned a shrug into a mechanism (it died during fixture loading, never reached an assertion, therefore infrastructure **by construction**) worth writing into the project's triage docs.
 
-Both times the interesting result sat **one step past a sentence I had written to excuse not taking that step**.
+The same day, a "likely contention, dismissible" CI red went the same way (`rationale/hedges-are-a-trigger.md`). Both times the interesting result sat **one step past a sentence I had written to excuse not taking that step**.
 
 ## The same rule for inferences about INTENT, not just about code
 

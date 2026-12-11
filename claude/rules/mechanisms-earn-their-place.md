@@ -56,23 +56,15 @@ slowdowns and nobody has a clue why."*
 
 ## Two more shapes it takes
 
-- **Retention nobody read.** Every request wrote a ~40-field diagnostic blob to a table — unbounded,
-  because the upsert key included an edit timestamp, so every edit spawned a new generation and
-  nothing swept them — mirrored into a second datastore, with a ~1,600-line viewer on top. Asked what
-  it bought, the answer was a reader count: **no production code read it.** Its one use was
-  diagnosing a single result, and an on-demand debugger that recomputes from the same builders gives
-  that — with today's answer instead of a snapshot of whatever the code did when the row was written.
-  Table, mirror, sync handlers and viewer were deleted; the capability survived and got better.
-  **"We might want to look at it later" is the assumed benefit of retention, and a reader count is
-  the cheap measurement.**
-- **The thorough fix that wasn't needed.** A stale cached render surfaced after an upstream renderer
-  changed its output size. I proposed the systemic fix: put a renderer version in the cache key. The
-  cheap proxies for a version — clear on every deploy, key on the upstream commit — fell to one number
-  from the upstream team: only ~30% of their merges change output, so either would discard mostly-valid
-  renders under load. Then Ky dropped versioning altogether: the upstream team clears the cache when
-  their change alters renders, through an admin button. This is the scope-bias pull described below:
-  version-keying *felt* like the thorough option, and it added no capability that a rare manual
-  clear doesn't provide.
+*(The full stories: `rationale/mechanisms-earn-their-place.md`.)*
+
+- **Retention nobody read.** A per-request diagnostic table, mirrored and with a viewer on top, had a
+  reader count of zero in production code; an on-demand debugger recomputing from the same builders
+  replaced all of it, with today's answer instead of a stale snapshot. **"We might want to look at it
+  later" is the assumed benefit of retention, and a reader count is the cheap measurement.**
+- **The thorough fix that wasn't needed.** I proposed version-keying a render cache; one number from
+  the upstream team (~30% of their merges change output) and a rare manual clear made it pointless.
+  The scope-bias pull described below: it *felt* thorough and added no capability.
 
 ## The second failure: refining the answer instead of re-opening the question
 
