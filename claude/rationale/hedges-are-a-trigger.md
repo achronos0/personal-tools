@@ -51,3 +51,6 @@ forbids, and authorizing it as a probe destroys the thing being measured. Holdin
 forever because it cannot reach certainty is its own failure: it means never acting on the best
 available reading. So three consistent observations across more than one instance of the behaviour
 is where hedging stops.
+
+Ky's ruling, moved here from the rule in the 2026-12-11 consolidation: *"we'll never get to 'proven'
+with classifier behaviour imo, but 3 for 3 is strong enough for me to be convinced."*

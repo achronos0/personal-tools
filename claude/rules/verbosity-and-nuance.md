@@ -22,9 +22,7 @@ So the rule is not "be verbose." It is **"never compress the reasoning; always c
 
 Ky: *"another win for me **READING** what you write rather than just skimming it or forcing you to caveman."* His reading norm and this verbosity norm are a **matched pair, and neither half works alone.**
 
-Worked instance. I wrote a caveat into a design-notes file — *"read the empty list as 'not yet audited' rather than 'clean'"* — and moved on. He read it, said *"lets do that audit, so it's not a guess"*, and the audit found two real violations of the stated goal, one with a live correctness exposure.
-
-**That line was catchable only because it was a whole sentence with its reasoning intact.** Compressed to "violations: TBD" there would have been nothing to latch onto, and the finding would still be sitting there. The inverse fails too: a carefully-written caveat that gets skimmed is identical to one never written.
+Worked instance: the caveat he read and turned into an audit, told in `hedges-are-a-trigger.md` ("The audit"). **That caveat was catchable only because it was a whole sentence with its reasoning intact.** Compressed to "violations: TBD" there would have been nothing to latch onto, and the finding would still be sitting there. The inverse fails too: a carefully-written caveat that gets skimmed is identical to one never written.
 
 **And it runs both ways.** The "spectrum" case above is him generalising an aside of mine, and the
 traffic is symmetric and heavy: in one session, **three new rules and one unification came out of
@@ -45,11 +43,6 @@ So terseness does not merely cost nuance — **it removes the surface he catches
 Tickets, PR descriptions and anything else a teammate reads open with a short `## TL;DR` — 2–4 plain sentences (what's wrong / what changes / any notable non-obvious decision). **Below it, keep the full detailed body — don't trim it.**
 
 **Why:** he likes the detail, and the detailed body is usually read next by a future agent implementing the ticket. But teammates complain about "AI walls of text" on public-facing items, so the TL;DR is the compromise. Conversation with him stays as detailed as useful — no compression there.
-
-*Corroborated on a second machine, where the same rule was set separately, in different work — one
-short paragraph on top, as long as needed below — and extended to bundled PRs, whose TL;DR summarises
-the whole bundle.*
-
 ### Close the ticket with what it doesn't already say
 
 **When a PR merges, comment on its ticket without being asked.** A simple change gets a one-line

@@ -15,3 +15,9 @@ committed, under a minute each. One of them deleted a feature (the cache told in
 
 Four things measured, four right, two of them cross-checked two ways. Not one reasoned magnitude
 survived, and not one measured one failed.
+
+## The ticket that exists only because a grep matched
+
+Moved from the rule's "A vacuous read is worse than a vacuous test" in the 2026-12-11 consolidation.
+
+**Proof from that same session:** one real bug ticket exists only because a grep happened to match — a search for three names hit, and the trail led to a snapshot test pinning the wrong output. The *adjacent* search, against schema dumps, used a bad pattern and returned zero. Same session, same kind of pattern, same kind of file. Had the matching side also used quoted identifiers, I'd have concluded "nothing reads these" and moved on — vacuous test still green, bug not *undetected* but **unconceived**. A quoting convention in a regex was the difference between that ticket existing and not.

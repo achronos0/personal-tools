@@ -86,7 +86,7 @@ Across one comparison project Ky challenged six of my claims. **All six were wro
 
 ### Learn what a producer sends from the producer, never from your own copy
 
-A second machine, a different codebase, the same lesson. A service had been ingesting measurements
+A service had been ingesting measurements
 from an upstream for two years, and everyone — Ky and I included — treated that intake as settled
 because it was old and quiet. It had been **silently dropping most of what the upstream sent**: a
 name filter in the ingestion loop kept the fields it recognised and discarded the rest, and nothing
@@ -136,13 +136,14 @@ So **the positive control is mutation testing in miniature.** Before trusting a 
 - The first leaves **reality as a backstop** — the code still runs and can still be found wrong by a customer, a dashboard, a reviewer, another test.
 - The second **forecloses the branch**: no ticket, no test, no code — *and no artifact that could later be discovered wrong*. **The error is self-sealing: you cannot get evidence against a question you stopped asking.**
 
-**Proof from that same session:** one real bug ticket exists only because a grep happened to match — a search for three names hit, and the trail led to a snapshot test pinning the wrong output. The *adjacent* search, against schema dumps, used a bad pattern and returned zero. Same session, same kind of pattern, same kind of file. Had the matching side also used quoted identifiers, I'd have concluded "nothing reads these" and moved on — vacuous test still green, bug not *undetected* but **unconceived**. A quoting convention in a regex was the difference between that ticket existing and not.
+(A real bug ticket exists only because one grep matched where its neighbour's bad pattern returned
+zero: `rationale/evidence-and-claims.md`.)
 
 **The remedy must differ in kind.** Mutation testing works on a vacuous test because the test exists and can be perturbed. A foreclosed branch has nothing to perturb, so the only intervention point is **the moment of concluding absence**:
 
 1. **"I found nothing" is the HIGHEST-scrutiny result, not the cheapest.** The instinct is backwards — a null result feels like a fast clean answer. It should cost more work, not less.
 2. **The positive control becomes mandatory, not advisable** — this is the case with no second chance.
-3. **Say "method M found nothing", never "there is nothing."** Stating the method is what *keeps the branch alive*, not merely what makes it auditable. "There is nothing" closes the question; "my grep found nothing" invites "did you grep right?" — which is exactly the challenge that recovered this one.
+3. **Say "method M found nothing", never "there is nothing."** Stating the method is what *keeps the branch alive*, not merely what makes it auditable. "There is nothing" closes the question; "my grep found nothing" invites "did you grep right?" — the challenge that recovers a foreclosed branch.
 
 **State the method with the claim** — this rule's instance of `decisions-carry-their-constraints.md`. When a read's output lands in a durable artifact (a ticket, a commit message, a project doc, a claim to Ky), say how it was made. "26,368 rows across 13 packs, queried from the SQLite directly" is auditable. "The table isn't in the dump" is a bare assertion wearing a finding's clothes.
 

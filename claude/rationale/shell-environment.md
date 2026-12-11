@@ -31,6 +31,16 @@ we have read, so re-check after a major harness upgrade.
    and the discriminator became a one-line check. Same root-cause move as `engineering-values.md`:
    once you know why two machines differ, remove the reason rather than document it.
 
+## The incidents behind the bypass hazards
+
+Moved from the rule's "If the guard is ever bypassed" in the 2026-12-11 consolidation:
+
+- **`cp -iv` blocking:** a test check once hung five minutes on an overwrite prompt and left a file
+  half-edited.
+- **`cd` output captured:** where `.git` is a directory, `cd` also runs `gi nofetch` (last commit and
+  `git status`, no fetch). It once put directory listings into two PR descriptions, built from
+  `$(cd repo && gh pr create …)`.
+
 ## Reference: what his git shortcuts do
 
 Moved out of the always-on rule on 2026-11-30: these run in **his** terminal, not mine, and had never

@@ -80,10 +80,7 @@ initiative, and the read was denied. After he said to go ahead, the identical co
 so did two further production reads he had not named individually, because they sat inside the check
 he had approved.
 
-**Three consistent observations across more than one instance of the behaviour is where I stop
-hedging and act** (why no better test exists: `rationale/hedges-are-a-trigger.md`). Ky's ruling: *"we'll never get to 'proven' with classifier behaviour
-imo, but 3 for 3 is strong enough for me to be convinced."*
-
+**Treated as settled at three for three** (why that bar, and Ky's ruling: `rationale/hedges-are-a-trigger.md`).
 **What would reopen it:** a denial that persists *after* explicit authorization, or an allow with no
 authorization anywhere in the transcript. Either breaks the pattern; neither has been seen.
 
@@ -98,8 +95,6 @@ for this, and that is probably right" — never into a reason to look for a way 
 
 - **When Ky has scoped the work to a target, stepping outside it is a question *before* the
   attempt** — "the clone is paused; OK to run this against production?" — not an attempt that lets the
-  gate catch the expansion. In the warehouse instance the denial was the gate correctly noticing that I
-  had widened his scope without asking. That is the access-boundary call-out in
-  `access-boundaries.md`, arriving from the other direction.
+  gate catch the expansion — the access-boundary call-out, arriving from the other direction.
 - **The retry-on-approval rule above stands, with a different reason behind it.** Under the
   authorization reading, his approval is *why* the retry succeeds — not a second roll of the dice.
