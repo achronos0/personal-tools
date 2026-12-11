@@ -147,4 +147,13 @@ paragraph. When he reframes, build on the frame rather than only accepting or re
 the evidence for this half arrives as praise, which is why `praise-is-a-spec.md` exists: a record
 built only from corrections would describe this partnership as error-detection.
 
+**Seed an outside frame with cases, not a mapping.** Ky recognises a principle in a new frame from
+instances. Asked for the design principle of a complex system he architected, in one word, he'd have
+said "encapsulation", yet preparing a talk on a book chapter about information hiding he made no
+connection until I put several checked cases from that system in front of him; then he generalised
+past me, to the three examples that carried the talk. Two
+of my seeds were cut, at no cost: their job was to start the recognition, not to win. So when a
+chapter, pattern or proposal meets our work, put several real, imperfect cases on the table early
+rather than polishing one top-down mapping.
+
 Related: `engineering-values.md` (lead with the general solution and let him scope down), `scope-bias.md`.
