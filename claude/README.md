@@ -224,6 +224,14 @@ the predicted total. Until then `ALWAYS_ON_BUDGET` stays at 130,000.
 the largest launch-time project instruction file, 20k on the machine that set it; the other
 machine's largest is 17.4k). The constant's comment says when to revisit it.
 
+**When safe moves run out.** The 2026-12-11 consolidation (PR #8) left ~2,900 of headroom after
+moving everything the habits above allow: enough for a few new sections, not a new rule file. The
+next lever is structural: take a large rule out of the always-on set, as a skill or a path-scoped
+rule (`test-data-and-coverage.md` is the obvious candidate: it matters when writing tests). **Do it
+when a whole new rule file needs room and the safe moves are spent, not before;** first check what
+points into the rule, since an always-on rule citing one that is no longer loaded points at
+nothing.
+
 ### The test: does this sentence change what I do?
 
 The reader of a rule is Claude, in every session. So the test for keeping a sentence in an always-on
