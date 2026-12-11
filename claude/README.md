@@ -219,7 +219,7 @@ machine's largest is 17.4k). The constant's comment says when to revisit it.
 
 The reader of a rule is Claude, in every session. So the test for keeping a sentence in an always-on
 rule is **whether it changes what Claude does in a session where it is loaded** — the same symmetric
-test `praise-is-a-spec.md` uses for recaps.
+test `sharpen-the-saw.md` uses for recaps.
 
 - **Stays in the rule:** the trigger, the reasoning, and **at least one worked example good enough to
   recognise the pattern.** A rule stripped to its conclusion reads as an unreasoned imperative: it is
