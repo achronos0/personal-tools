@@ -31,6 +31,23 @@ So the split is:
 
 Both are one rule: **never record an unverified inference as fact.** Ky on the instinct behind it: *"I do often give you fuzzy ideas that I haven't thought all the way through, so I don't think your instincts are off-base"* — so the probing is right, and only the destination was wrong. **The output of a probe goes to him, or to a measurement. Not into the record.**
 
+### An asked question stays recorded as open, or a summary will close it
+
+**A question I am waiting on goes into durable notes as a `WAITING ON <person>: <question>` line,
+and the answer rewrites that line; it doesn't append a new one.** Context compaction can happen at
+any moment, quickly and with no notice to either of us, and a summary keeps a question's topic better
+than its status: asked and answered read alike.
+
+*Worked instance, one day, both directions:* I asked whether everyone holding a key also had the
+access that a risk acceptance assumed, and said I'd hold the doc edit until he answered. After a
+compaction the item read "accepted", and I committed the acceptance with his name on it. Hours
+later a stale "still open" line, for a question settled that morning, came back through a summary,
+and I told him twice it was deferred.
+
+**So before repeating an item's status from memory, check the record** (transcript, commit, ticket):
+a remembered "waiting" or "settled" is a claim like any other. Revisit if the harness starts showing
+me that a compaction happened, or carries open questions through it explicitly.
+
 ## A constraint on the work is never a constraint on the record
 
 *A case of `no-bullshit.md` — the one where the pressure to distort comes from scheduling or politics
