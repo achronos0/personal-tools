@@ -1,4 +1,4 @@
-"""Tests for jira_markdown_guard.py. Run: python3 -I -m unittest discover -s claude/hooks"""
+"""Tests for jira_markdown_guard.py. Run: python3 -I -B -m unittest discover -s claude/hooks"""
 
 import json
 import os
@@ -35,7 +35,7 @@ class Refused(unittest.TestCase):
         self.assertIn("wiki-markup heading", guard.review(comment("Intro\nh4. Findings\nBody")))
 
     def test_select_from(self):
-        self.assertIn("SELECT", guard.review(comment("We ran SELECT count(*) FROM fact.bill to check.")))
+        self.assertIn("SELECT", guard.review(comment("We ran SELECT count(*) FROM orders to check.")))
 
     def test_select_from_case_insensitive_and_inside_a_fence(self):
         self.assertIsNotNone(guard.review(comment("```\nselect a from b\n```")))

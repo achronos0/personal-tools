@@ -14,7 +14,7 @@ Checks, each a shape with no legitimate use in a Jira body:
 2. A wiki-markup heading (`h4. Title`). In markdown mode it renders as literal text.
 3. SELECT ... FROM on one line. A web application firewall in front of the API
    refuses the request with a bare 403. The rule's exact pattern is unknown, so this
-   check is case-insensitive and may refuse plain English ("select a venue from the
+   check is case-insensitive and may refuse plain English ("select an item from the
    list"); rephrasing costs less than diagnosing a 403.
 
 Checks 1 and 2 apply to markdown bodies only; check 3 applies to every string.

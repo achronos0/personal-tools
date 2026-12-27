@@ -13,6 +13,9 @@ reaches the others through git.
 - `rationale/` — the evidence trail and history behind a rule: how it was found, why it is needed,
   what it replaced. **Never loaded at session start.** Each file is named after its rule, and the
   rule points at it in its first lines; the pointer is the only way to find it.
+- `hooks/` — scripts Claude Code runs at a point in a session, such as before a tool call. **Not
+  wired by their presence**: each is installed by an entry in `~/.claude/settings.json` (see
+  **Hooks**).
 
 This README lives *outside* `rules/` on purpose — anything inside that directory is loaded into
 context on every single session, so it holds only content meant for Claude to act on.
@@ -376,6 +379,84 @@ It also prints the total size, since every byte is context spent in every sessio
 
 Verified end to end: planting a fake ticket key and email in a throwaway rule makes it fail, and
 removing them makes it pass again.
+
+## Hooks
+
+**A rule asks Claude to notice something; a hook checks it.** Use a hook for a mechanical warning
+with no legitimate exception: a shape that is never what anyone meant, checkable by a script at
+the moment of the tool call. Judgement stays in rules, because a hook can't weigh a reason. This is
+why there is deliberately no hook for backgrounding long waits (`rules/long-running-work.md`): a
+long foreground wait is sometimes right, and "forcing your behaviour, rather than working with you"
+was the objection.
+
+**Why hooks at all:** a banal warning loses in a rule. It competes for attention with everything
+always loaded, and nothing in the moment says "this is the dangerous part". The first hook here
+exists because a one-line note about Jira formatting was in memory, and the same mistake went out
+twice anyway: the note wasn't in view when the comment was written.
+
+### `jira_markdown_guard.py`
+
+A PreToolUse hook on the Atlassian MCP's write tools. It refuses the call, so nothing is sent, when
+any string in the tool's input contains:
+
+- **a code span inside bold**, which Jira's markdown conversion splits (the bold closes before the
+  code);
+- **a wiki-markup heading** (`h4. Title`) in a markdown body, which renders as literal text;
+- **SELECT … FROM on one line**, which a firewall in front of the API answers with a bare 403.
+
+The refusal comes back to Claude naming each problem and its fix. The script's docstring has the
+details, including what it deliberately doesn't check. Tests:
+`python3 -I -B -m unittest discover -s claude/hooks` (22 tests; each check was mutation-tested, and
+every mutant failed its tests).
+
+**Install, on each machine** (the settings file is machine-local, and Claude can't edit it):
+
+1. Pull this repo, so `~/dev/personal-tools/claude/hooks/jira_markdown_guard.py` exists.
+2. Open `~/.claude/settings.json` in an editor. If it has no `"hooks"` key, add this one at the top
+   level, minding the comma between it and its neighbour. If it already has `"hooks"` with a
+   `"PreToolUse"` list, add just the inner `{ "matcher": … }` object to that list.
+
+   ```json
+   "hooks": {
+     "PreToolUse": [
+       {
+         "matcher": "mcp__.*Atlassian.*__(addOrEditJiraIssueComment|createJiraIssue|editJiraIssue|executeWrite)",
+         "hooks": [
+           {
+             "type": "command",
+             "command": "python3 -I -B \"$HOME/dev/personal-tools/claude/hooks/jira_markdown_guard.py\"",
+             "timeout": 10,
+             "onFailure": "block",
+             "statusMessage": "Checking Jira markdown"
+           }
+         ]
+       }
+     ]
+   }
+   ```
+
+3. Check the file still parses: `python3 -m json.tool ~/.claude/settings.json > /dev/null && echo ok`.
+   **A settings file that doesn't parse silently disables every setting in it**, not just the hook.
+4. In Claude Code, open `/hooks` once (it reloads the configuration and lists the new hook), or
+   start a new session.
+5. Ask Claude to prove it fires. The safe proof is a comment containing a trap, sent to an issue key
+   that doesn't exist: if the hook fires, the call is refused with the guard's message; if it
+   doesn't, Jira answers "not found" and nothing is posted anywhere.
+
+**Why each setting:**
+- `matcher` is a regular expression over tool names. It covers both connector name spaces seen so
+  far, and `executeWrite`, through which any other write operation can be run.
+- `onFailure: "block"` makes a hook that can't run (a missing file, a crash, unreadable input)
+  refuse the call instead of letting it through. A broken guard then announces itself instead of
+  silently waving everything past.
+- `-B` stops Python writing `__pycache__` into this repo.
+
+**To turn it off:** delete the entry, or use `/hooks`. `"disableAllHooks": true` in settings
+switches every hook off at once.
+
+**When to revisit:** if the connector's tool names change again, the matcher can stop matching, and
+then nothing fails: the hook just never runs. If a Jira formatting mistake ever gets through, check
+the matcher against the tool name first.
 
 ## Git is the only cross-machine channel — don't re-try peer messaging
 
