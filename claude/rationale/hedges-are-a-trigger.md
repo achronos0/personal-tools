@@ -61,3 +61,32 @@ Moved from the rule's evidence list in the 2026-12-11 consolidation (the audit s
 main example):
 
 - **The CI red.** I reported a failing suite as "likely contention, dismissible". Ky supplied the actual signal — *a queue timeout on an `INSERT`* — which turned a shrug into a mechanism (it died during fixture loading, never reached an assertion, therefore infrastructure **by construction**) worth writing into the project's triage docs.
+
+## Open questions and context compaction (2026-12-27)
+
+Behind "An asked question stays recorded as open, or a summary will close it".
+
+**The harness, as Ky described it that day:** it auto-compacts at around 90% of the context window,
+by a newer process that runs quickly and with little notice to him (and, as far as either of us can
+tell, none to me), and it doesn't empty the context: it typically goes from ~90% to ~45%. His read:
+the aim is to make compaction seamless, and it is a new feature that may not be all the way there.
+That is why the rule's revisit condition is about the harness, not about me.
+
+**The two instances.**
+
+- **Closed without the answer.** Reviewing a risk in a project's design, I asked Ky one factual
+  question that decided whether the risk could be accepted as written, and said I would hold the doc
+  edit until he answered. He had said only that he *leaned* towards accepting it. Five minutes later,
+  after a compaction, I committed the doc stating the risk "accepted (Ky, <date>)", and that state
+  was carried forward as settled. It came to light only when he asked hours later about "another
+  deferred item" and I searched the transcript. His eventual answer made the acceptance right after
+  the fact, and showed the record was still missing its reasoning, which went to the project's
+  ticket.
+- **Reopened after it was settled.** A design question was settled and its docs change shipped that
+  morning, but a project memory still listed it as open. A summary carried that line forward, and I
+  told him twice it was "deferred until after" other work. A transcript search found the settlement.
+
+**Why a waiting line, not something cleverer:** the summary is written without seeing which of its
+inputs are questions; a line that says WAITING ON in capitals survives being paraphrased, and one
+rewritten to SETTLED when answered can't be revived by an older copy of itself. Ky: *"I think your
+solution is good."*
