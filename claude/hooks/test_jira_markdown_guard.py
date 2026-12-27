@@ -98,7 +98,7 @@ class Script(unittest.TestCase):
 
     def run_script(self, payload):
         return subprocess.run(
-            [sys.executable, "-I", SCRIPT], input=json.dumps(payload), capture_output=True, text=True
+            [sys.executable, "-I", "-B", SCRIPT], input=json.dumps(payload), capture_output=True, text=True
         )
 
     def test_denies_with_a_pretooluse_decision(self):
@@ -116,7 +116,7 @@ class Script(unittest.TestCase):
     def test_a_payload_it_cannot_read_fails_loudly(self):
         # With "onFailure": "block" a non-zero exit refuses the call.
         for bad in ("not json", json.dumps({"tool_name": "x"})):
-            result = subprocess.run([sys.executable, "-I", SCRIPT], input=bad, capture_output=True, text=True)
+            result = subprocess.run([sys.executable, "-I", "-B", SCRIPT], input=bad, capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
 
 
