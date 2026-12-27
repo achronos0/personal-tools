@@ -70,6 +70,10 @@ class Allowed(unittest.TestCase):
     def test_asterisks_inside_code(self):
         self.assertAllowed("Use `**bold**` syntax, and `a ** b` for powers.")
 
+    def test_unpaired_asterisks_inside_code_open_no_bold(self):
+        # If `**` inside a code span toggled bold, `y` would read as code inside bold.
+        self.assertAllowed("`x **` then `y` then `** z`")
+
     def test_code_inside_bold_within_a_fence_is_not_markdown(self):
         self.assertAllowed("```\n**a `b` c**\nh4. not a heading here\n```")
 
