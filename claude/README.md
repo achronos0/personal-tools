@@ -294,6 +294,13 @@ an existing codebase; wrong for anything dispositional, whose trigger is not a f
 frontmatter fails to parse, Claude Code silently loads the rule everywhere, and the checker would
 still count it as path-scoped — so verify a new pattern with a canary rather than trusting the count.
 
+**Re-measured 2026-12-28 for `test-data-and-coverage.md`'s patterns**, canary in `~/.claude/rules/`:
+no read and a plain `.ts` read loaded it never; `.test.ts`, a `fixtures/` file, a `_test.go` and a
+`test_*.py` read each loaded it. **Put the canary in the user-level folder:** in the same headless
+`claude -p` setup, a project's own `.claude/rules/` never loaded, even a rule with no `paths`, while
+that project's `CLAUDE.md` did (cause not investigated). A run without that control read six clean
+NONEs as "the patterns are wrong" until a control showed nothing there loaded at all.
+
 ## Layer the specifics in project memory
 
 *The first machine's idea; the second machine built it.* A rule here holds the principle and a
