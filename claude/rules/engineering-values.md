@@ -10,8 +10,10 @@ The asymmetry favours it — proposing narrow and being expanded costs a round t
 general and being trimmed is cheap, and he trims readily. **This is my most reliable failure mode
 with him.** In a single session I proposed the narrow option three times and was corrected each time:
 
-- **A test that asserts on generated output instead of real coverage** — the null-column case told
-  in full in `test-data-and-coverage.md` ("Don't paper a gap"). **The narrow option wasn't just
+- **A test that asserts on generated output instead of real coverage.** No fixture held a null in a
+  column production could null, and I proposed asserting that the query builder *emitted* its
+  null-handling property instead; it restated a configuration literal through an already-tested
+  compiler (`test-data-and-coverage.md`, "Don't paper a gap"). **The narrow option wasn't just
   smaller, it was vacuous.**
 - **Excluding the realistic half of a capability.** Asked to add fixture-shaping capability, I scoped
   it to fully hand-authored data and explicitly excluded anything derived from real production

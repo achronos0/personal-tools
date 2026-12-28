@@ -230,10 +230,13 @@ machine's largest is 17.4k). The constant's comment says when to revisit it.
 **When safe moves run out.** The 2026-12-11 consolidation (PR #8) left ~2,900 of headroom after
 moving everything the habits above allow: enough for a few new sections, not a new rule file. The
 next lever is structural: take a large rule out of the always-on set, as a skill or a path-scoped
-rule (`test-data-and-coverage.md` is the obvious candidate: it matters when writing tests). **Do it
-when a whole new rule file needs room and the safe moves are spent, not before;** first check what
-points into the rule, since an always-on rule citing one that is no longer loaded points at
-nothing.
+rule. **Do it when a whole new rule file needs room and the safe moves are spent, not before;**
+first check what points into the rule, since an always-on rule citing one that is no longer loaded
+points at nothing. **Used once, 2026-12-28:** `only-text-persists.md` needed room, and
+`test-data-and-coverage.md` became path-scoped (test and fixture files). Of the three rules pointing
+into it, `evidence-and-claims.md` took its silent-failure principle, which covers reads as well as
+tests, and `partnership.md` and `engineering-values.md` each got a one-sentence inline version of the
+example they cite, keeping the pointer for the full telling.
 
 ### The test: does this sentence change what I do?
 
@@ -273,7 +276,7 @@ test `sharpen-the-saw.md` uses for recaps.
    is checking for.
 
 **Why a pointer to a sibling rule loses nothing:** every always-on rule is in context at the same
-moment, so "told in full in `test-data-and-coverage.md`" puts the full telling one glance away at the
+moment, so "told in full in `hedges-are-a-trigger.md`" puts the full telling one glance away at the
 point of use. That stops being true for a rule moved out of the always-on set; before path-scoping a
 rule, or making it a skill, check what points *into* it.
 

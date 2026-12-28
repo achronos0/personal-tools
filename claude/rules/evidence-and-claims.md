@@ -196,4 +196,25 @@ The **container format** was driving my tool choice, not the question. In one se
 
 **A grep's zero, an empty join and a fixture with one wrong key are one failure class** — an empty
 result that reads as an answer. It is stated once, with the remedy, as the silent-failure principle
-in `test-data-and-coverage.md`.
+below.
+
+## The silent-failure principle
+
+*Moved here from `test-data-and-coverage.md`, which now loads only with test files; the rest of
+how to build test inputs is there.*
+
+**Test scaffolding fails toward "nothing happened," and "nothing happened" is indistinguishable
+from a pass.**
+
+- A fabricated row with one wrong key → empty join → green.
+- A mock whose URL doesn't match the request → never fires → the test exercises a fallback → green.
+- A selector that matches nothing → an assertion on an empty collection → green.
+- An empty lookup table behind a `LEFT JOIN` → one silent null row → pinned green by a snapshot.
+- A read whose pattern can't match the file's syntax → "it isn't there."
+
+**Every one of these is the same bug**, and it is the same bug as the vacuous read above: an empty
+result that reads as an answer, with no error raised. **Treat a
+suspiciously empty result as a question about the method, not as data.** The remedy is always the
+same shape: before trusting a green test or an empty result, establish that it *could* have come out
+differently — mutation for a test, a positive control for a read, a deliberately-failing assertion
+for a new fixture.
