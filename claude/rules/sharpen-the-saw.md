@@ -24,9 +24,8 @@ come to be built this way", which he applies to workflows as well as code) turne
 
 ## Where an item lands, and when
 
-An item that passes the test below goes to a rule (through a PR), project memory, or a ticket —
-**before the session ends.** "Worth doing later" is the silent third option from
-`hedges-are-a-trigger.md`: a recap item with nowhere to go is a caveat, not a decision.
+**Before the session ends,** in the tier `only-text-persists.md` names: a caveat with nowhere to
+go is not a decision.
 
 ## Report symmetrically
 
