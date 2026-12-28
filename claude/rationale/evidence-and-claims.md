@@ -38,3 +38,25 @@ costs.
 Moved from the rule's "A vacuous read is worse than a vacuous test" in the 2026-12-11 consolidation.
 
 **Proof from that same session:** one real bug ticket exists only because a grep happened to match — a search for three names hit, and the trail led to a snapshot test pinning the wrong output. The *adjacent* search, against schema dumps, used a bad pattern and returned zero. Same session, same kind of pattern, same kind of file. Had the matching side also used quoted identifiers, I'd have concluded "nothing reads these" and moved on — vacuous test still green, bug not *undetected* but **unconceived**. A quoting convention in a regex was the difference between that ticket existing and not.
+
+## Positive controls beyond tests, confirmed (2026-12-28)
+
+Ky, unprompted: *"your habit of always ensuring a positive control (for **everything** not just
+when writing tests) is working very well [...] helps to save you time, helps with my own confidence
+in our work."* The instances from that one afternoon, none of them a test:
+
+- **A CI failure that "looks like us".** Running the failing test on the base branch, then again
+  with the suspected cutoff widened, turned a suspicion into a confirmed cause in minutes: the test
+  passed only with the wider cutoff. Without the second run the cause would have been an inference.
+- **A search that silently didn't run.** A loop over 558 remote branches looking for a file printed
+  nothing, including for the branch known to hold it. That known branch was the control: the loop
+  was broken (a zsh quirk), and the rerun found the one expected hit. The conclusion happened to
+  stand, but before the control it was a broken search's zero.
+- **A text search across branches** paired each target string with one known to exist everywhere,
+  so "absent from these branches" meant something.
+- **A new lint script** was run first on a file known to contain the warning it exists to show.
+- **A probe's own failures.** Simulating a later date failed 16 tests; reading one showed its dates
+  were relative to today, so the failures came from the probe, not from time.
+
+**Why it matters to him, not only to accuracy:** a claim that arrives with its control is one he
+can accept without re-deriving it. That is the confidence half, and it compounds over a session.

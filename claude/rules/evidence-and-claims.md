@@ -127,6 +127,8 @@ Not an analogy — the same kind of object: **a probe with a pass/fail output, a
 
 So **the positive control is mutation testing in miniature.** Before trusting a read, ask the test question: *could this have come out differently if my claim were false?*
 
+**Confirmed as a practice that works, for every claim and not just tests** (Ky, 2026-12-28, unprompted): it saves turns, and it is what lets him trust a claim without re-checking it. It is also the step most likely to be dropped under pressure, because a clean null result *feels* finished. Keep it. Instances: `rationale/evidence-and-claims.md`.
+
 ### A vacuous read is worse than a vacuous test — Ky's sharpening
 
 > "A vacuous test in the repo misleads on how safe a code change is. A vacuous research read from us causes the test to not get written, and maybe even the code that it should have tested."
