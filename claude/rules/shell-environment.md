@@ -52,6 +52,11 @@ written as if for bash:
 - **`[` and `]` in a URL are glob characters** — pass `curl -g`, or quote the URL.
 - **A word starting with `=` expands to a command's path** (`=ls` → `/bin/ls`), so an unquoted
   separator like `echo ====` fails with `=== not found`. Quote it.
+- **`:` right after a variable is a history modifier, even inside double quotes.** `git show
+  $M:AGENTS.md` applies `:A` (absolute path) to `$M`. The silent letters are the dangerous ones:
+  with `M=origin/master`, `$M:tests/a.ts` gives `masterests/a.ts` (`:t`, tail) and `$M:hello.txt`
+  gives `originello.txt` (`:h`, head), with no error. Always brace a variable followed by `:`, as
+  in `"${M}:path"`.
 - **`path` is tied to `PATH`.** A function with `local path=…`
   replaces the command search path for its body, and everything in it fails with "command not found".
 
