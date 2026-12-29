@@ -60,6 +60,26 @@ written as if for bash:
 - **`path` is tied to `PATH`.** A function with `local path=…`
   replaces the command search path for its body, and everything in it fails with "command not found".
 
+## The command-line tools are macOS's (BSD), not GNU
+
+`sed`, `date`, `stat`, `cat`, `head` and `mktemp` are Apple's, and I write GNU syntax by habit. Most
+of the differences fail with an error and cost a retry. **`sed` patterns are the dangerous ones: the
+GNU-only parts match nothing, change nothing and exit 0.** *Worked instance:* a rename with
+`s/\(early\|late\)\.x/…/g` left every line as it was, and only the typechecker noticed.
+
+- **Silent in `sed`:** `\|` and `\+` without `-E`; `\b`, `\w`, `\s` and `\d` even with it; `\U` in a
+  replacement (it writes a literal `U`). Use `-E` with `(a|b)`, `[[:<:]]` and `[[:>:]]` for word edges,
+  and `[[:alnum:]_]`, `[[:space:]]` and `[0-9]` for the classes.
+- **`sed -i` takes a suffix:** `sed -i '' …`. `sed -i -E …` takes `-E` as the suffix: it leaves a
+  `file-E` backup behind and runs the pattern without `-E`.
+- **Errors, at least:** `sed '/a/{/b/!d}'` needs a `;` before `}`; there is no `cat -A`, `head -n -1`,
+  `stat -c`, `date -d` or `grep -P`.
+- **`mktemp -d` ignores `$TMPDIR`**, so the sandbox refuses it. Use `mktemp -d "$TMPDIR/x.XXXX"`.
+- **`bash` is 3.2:** no `globstar`, `mapfile` or associative arrays.
+
+**So change files with the edit tool or a short Python script that asserts its match count, and keep
+`sed` for printing lines.** If `sed` does edit, look at the diff before building on it.
+
 ## His git shortcuts
 
 His terminal has one- to four-letter git helpers, several of which push or force-push (`gc`, `gca`
