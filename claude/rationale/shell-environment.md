@@ -37,10 +37,10 @@ Added 2026-12-29 at Ky's suggestion ("the sed syntax has bit before, could be we
 shell notes from 'zsh quirks' to 'macos quirks'"), after a GNU-style `sed` rename silently did
 nothing.
 
-- **How common:** a search of one machine's session transcripts for these tools' error messages found
-  33 from `sed`, 6 from `grep -P`, 2 from `date -d` and 2 from `cat -A`. That counts only the failures
-  that print an error, and a resumed session may repeat one. The silent ones leave nothing to search
-  for, so their number is unknown.
+- **How common:** distinct failed commands in one machine's session transcripts, before that day:
+  9 from `head -n -N`, 8 from `sed`, 4 from `grep -P`, 3 from `cat -A`, 2 from `date -d` and 1 from
+  `stat -c`. Those are only the failures that print an error. The silent ones leave nothing to search
+  for, so their number is unknown, and they are why the section leads with `sed`.
 - **How each line was established:** by running it on macOS (Darwin 25.6). `\n` and `\t` in a
   replacement and the `I` flag do work, despite older advice, so they aren't listed.
 - **Re-check** after a major macOS upgrade, or if GNU `sed` is ever put first on PATH.
