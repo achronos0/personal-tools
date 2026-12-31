@@ -44,9 +44,10 @@ It skips gitignored files; the hazard and its control are in `evidence-and-claim
 Despite the tool's name, the shell is Ky's login shell. These zsh behaviours have broken commands
 written as if for bash:
 
-- **Unquoted variables are not word-split.** `set -- $r` or `for x in $list` with a space-joined
-  string passes the whole string as one argument. Use an array, or a function called with separate
-  arguments.
+- **Unquoted variables are not word-split, so never keep flags in a string.** `R="--repo x/y"; gh pr
+  view 1 $R` passes `--repo x/y` as one argument and fails with "unknown flag". Same for `set -- $r`
+  and `for x in $list`. Write the flags out, use an array (`R=(--repo x/y)`, then `$R`), or, for
+  anything with a loop or shared flags, put it in a script file and run it with `bash`.
 - **An unmatched glob is an error** (`no matches found`), not a literal. Quote globs that may match
   nothing, or check first.
 - **`[` and `]` in a URL are glob characters** — pass `curl -g`, or quote the URL.

@@ -45,6 +45,15 @@ nothing.
   replacement and the `I` flag do work, despite older advice, so they aren't listed.
 - **Re-check** after a major macOS upgrade, or if GNU `sed` is ever put first on PATH.
 
+## Why the word-splitting bullet leads with flags
+
+Reworded 2026-12-31, after Ky noticed it still catches me out often. The bullet was already loaded,
+and I broke it anyway: seven `gh` calls in one command, each given `--repo <owner/repo>` from a
+variable, all failed. Its examples were `set -- $r` and a `for` loop, and the mistake I actually make
+is storing shared flags in a variable, so nothing in it looked like what I was typing. **If it still
+happens after this,** the wording isn't the problem, and a hook that spots the pattern is the next
+thing to try.
+
 ## The incidents behind the bypass hazards
 
 Moved from the rule's "If the guard is ever bypassed" in the 2026-12-11 consolidation:
